@@ -1,0 +1,33 @@
+<!-- Часть 3: Шаблон для страницы результатов голосования -->
+<!-- Отображает результаты голосования по вопросу -->
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты опроса</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ question.question_text }}</h1>
+        
+        <ul>
+            <!-- Часть 3: Цикл по вариантам ответов с отображением результатов -->
+            {% for choice in question.choice_set.all %}
+                <li>
+                    {{ choice.choice_text }} — {{ choice.votes }} голос{{ choice.votes|pluralize:"ов,а,ов" }}
+                </li>
+            {% endfor %}
+        </ul>
+        
+        <a href="{% url 'polls:detail' question.id %}">Голосовать снова?</a>
+        <br>
+        <a href="{% url 'polls:index' %}">← Вернуться к списку опросов</a>
+    </div>
+</body>
+</html>
+

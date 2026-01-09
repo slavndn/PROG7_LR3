@@ -1,0 +1,37 @@
+<!-- Часть 3: Шаблон для главной страницы со списком вопросов -->
+<!-- Django использует свой шаблонизатор для генерации HTML -->
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опросы - Главная</title>
+    <!-- Часть 6: Подключение статических файлов (CSS) -->
+    <link rel="stylesheet" type="text/css" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Опросы</h1>
+        
+        {% if latest_question_list %}
+            <ul>
+                <!-- Часть 3: Цикл по списку вопросов -->
+                {% for question in latest_question_list %}
+                    <li>
+                        <!-- Часть 3: Использование URL-тега для генерации ссылок -->
+                        <!-- 'polls:detail' - это имя URL из polls/urls.py -->
+                        <a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <!-- Часть 3: Обработка случая, когда вопросов нет -->
+            <p>Нет доступных опросов.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+

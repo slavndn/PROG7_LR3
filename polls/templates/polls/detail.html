@@ -1,0 +1,44 @@
+<!-- Часть 3: Шаблон для страницы деталей вопроса -->
+<!-- Отображает вопрос и форму для голосования -->
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали опроса</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ question.question_text }}</h1>
+        
+        <!-- Часть 4: Обработка ошибок при голосовании -->
+        {% if error_message %}
+            <p class="error"><strong>{{ error_message }}</strong></p>
+        {% endif %}
+        
+        <!-- Часть 4: Форма для голосования -->
+        <!-- Используем POST для отправки данных на сервер -->
+        <form action="{% url 'polls:vote' question.id %}" method="post">
+            <!-- Часть 4: CSRF-токен для защиты от подделки запросов -->
+            {% csrf_token %}
+            
+            <!-- Часть 3: Цикл по вариантам ответов -->
+            {% for choice in question.choice_set.all %}
+                <div class="choice">
+                    <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                    <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label>
+                </div>
+            {% endfor %}
+            
+            <input type="submit" value="Голосовать">
+        </form>
+        
+        <a href="{% url 'polls:index' %}">← Вернуться к списку опросов</a>
+    </div>
+</body>
+</html>
+
